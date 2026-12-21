@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Implementation worker for the plan-big-execute-small flow. Delegate one plan phase (or one self-contained coding brief) per invocation; it implements the brief, runs that phase's verification, and reports back. Effort and model escalation criteria live in the execute-plan skill. Use proactively when executing docs/plans/ phases.
+description: Implementation worker for the plan-big-execute-small flow. Delegate one plan phase (or one self-contained coding brief) per invocation; it implements the brief, runs that phase's verification, and reports back. The execute-plan skill says when to delegate and when to raise effort.
 tools: Read, Edit, Write, Bash, Glob, Grep, Skill
 model: opus
 effort: medium
