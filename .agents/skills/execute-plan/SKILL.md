@@ -28,9 +28,9 @@ For each phase:
 
 ### Delegating the Implement step
 
-When an `implementer` agent is available, delegate step 2 to it instead of implementing inline — implementation churn (file reads, failed test iterations) stays in the worker's disposable context while this session keeps a clean phase-level view (`docs/principles/guard-the-context-window.md`):
+Implement inline by default. Delegate step 2 to the `implementer` agent, when it is available, for a phase whose file reads and failed test iterations would crowd this session's context (`docs/principles/guard-the-context-window.md`), or to run a phase at a different effort. The worker re-reads what this session already knows, so a phase that fits here is cheaper done here. When you delegate:
 
-- **One phase per delegation** — brief granularity has an optimum; don't split finer. The brief is the phase file plus the overview context the worker can't discover itself. Skip delegation for a trivial phase where writing the brief costs more than the change.
+- **One phase per delegation** — brief granularity has an optimum; don't split finer. The brief is the phase file plus the overview context the worker can't discover itself.
 - **Escalate deliberately.** The worker's default effort (medium, set in its frontmatter) fits mechanical phases. Raise effort (high, then xhigh) on that one invocation when the phase touches concurrency or shared state, a security boundary or smart contract, or a cross-cutting refactor, or after its verification fails once: retry hotter instead of looping at the same effort. If most phases of a plan qualify, that's evidence to revisit the default (or the phase cuts), not to escalate silently.
 - **Gate on artifacts, not self-reports.** Re-run the phase's Verification yourself and review the diff before starting the next phase.
 - **Keep design judgment here.** If the worker reports a divergence or its verification fails twice, take over in the main loop — don't re-delegate blindly.
@@ -46,7 +46,7 @@ Below that bar — a reversible call the plan is simply silent on (edge-case beh
 
 After the final phase:
 
-1. Run the overview's project-level Verification commands.
+1. Run the overview's project-level Verification commands, plus the project's full test suite if they leave it out.
 2. Summarize what was built per phase, every divergence from the original plan, and each phase file's `## Decisions` entries.
 3. Suggest `/code-review` — preferably in a fresh session, since this session authored the diff and a reviewer carrying the author's reasoning misses what the author never considered — plus `adversarial-review` for large or high-stakes diffs (its external reviewers get fresh context by construction), then `reflect`.
 4. Suggest deleting the plan directory once the work has landed — a completed plan left in `docs/plans/` reads as live guidance while git already preserves it. Salvage any still-forward-looking decisions to `docs/design/` first.
