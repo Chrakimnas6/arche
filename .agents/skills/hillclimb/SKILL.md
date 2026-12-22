@@ -5,7 +5,7 @@ description: Iterative optimization of one measurable metric toward a target via
 
 # Hillclimb
 
-Sustained, scientific improvement of **one metric** against a **target**. You own the metric and the experiment's integrity: supervise and review, delegate the attempts.
+Sustained, scientific improvement of **one metric** against a **target**. You own the metric and the experiment's integrity. Run attempts yourself; hand one to a subagent only when it is independent of the others and large enough to repay the subagent's start-up reading.
 
 ## The Loop
 
